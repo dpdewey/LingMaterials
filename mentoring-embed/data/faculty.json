@@ -1,0 +1,592 @@
+[
+  {
+    "id": "fac-1wrw2yo",
+    "createdAt": "2026-07-31T17:17:20.905",
+    "mentor": "Dan Dewey",
+    "mentorRole": "TESOL Internships Latin America",
+    "disciplines": [
+      "tesol"
+    ],
+    "discipline": "tesol",
+    "title": "TESOL Internship in Latin America",
+    "venueType": "study-abroad-field-work",
+    "venue": "UNSCH in Peru and Indoamérica University in Ecuador",
+    "date": "7/11/26",
+    "term": "Jul 2026",
+    "location": "Ayakucho and Quito",
+    "students": [
+      "Ashlee Farnsworth",
+      "Rebecca Dewey",
+      "Addison Fisher",
+      "Kennedy Fisher",
+      "Eliza Petty",
+      "Alaina Hola",
+      "Rachel McCollaum"
+    ],
+    "mentees": [
+      "Ashlee Farnsworth",
+      "Rebecca Dewey",
+      "Addison Fisher",
+      "Kennedy Fisher",
+      "Eliza Petty",
+      "Alaina Hola",
+      "Rachel McCollaum"
+    ],
+    "menteeLevel": "mixed-ug-grad",
+    "menteeCount": "7",
+    "accomplishments": "We taught a broad range of classes, including undergraduate English classes ranging from Beginning to Advanced, formal community-focused classes, classes for in-service English teacher and for pre-service English teachers. We also taught adults and children at a bird preserve in the mountains outside of Quito. We worked with over 600 students in total, and we interacted with, learned from and supported over 50 English teachers.",
+    "notes": "This was supported by a grant from the International Vice President's Office (Latin America Initiative).",
+    "impactFaculty": "I became more motivated to teach English language learners again after a long period away from doing so. I loved interacting with and teaching a range of teachers and learners. I also learned much from our BYU students in terms of teaching methods and approaches to teaching. They were great examples of being creative to teach under new and challenging circumstances, and they taught with vigor and enthusiasm that were contagious. In short, I felt that everyone involved learned from the others--local English learners from us and we from then; our BYU students from local teachers and vice-versa; me from our students and they from me; all were edified by teaching and learning together.",
+    "impactStudent": "Some participants shifted educational objectives to fit teaching in as a formal part of their paths; all grew by leaps and bounds in terms of teaching abilities. Every one of us was pushed to grow in ways we did not expect.  We supported each other and were a true team!",
+    "impact": "Faculty: I became more motivated to teach English language learners again after a long period away from doing so. I loved interacting with and teaching a range of teachers and learners. I also learned much from our BYU students in terms of teaching methods and approaches to teaching. They were great examples of being creative to teach under new and challenging circumstances, and they taught with vigor and enthusiasm that were contagious. In short, I felt that everyone involved learned from the others--local English learners from us and we from then; our BYU students from local teachers and vice-versa; me from our students and they from me; all were edified by teaching and learning together.\n\nStudent: Some participants shifted educational objectives to fit teaching in as a formal part of their paths; all grew by leaps and bounds in terms of teaching abilities. Every one of us was pushed to grow in ways we did not expect.  We supported each other and were a true team!",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "https://brightspotcdn.byu.edu/f0/30/bd41b9bf4541833ebb1e0f8a60ad/img-0017.jpeg",
+    "imageName": "img-0017.jpeg",
+    "images": [
+      "https://brightspotcdn.byu.edu/f0/30/bd41b9bf4541833ebb1e0f8a60ad/img-0017.jpeg"
+    ]
+  },
+  {
+    "id": "fac-1xm5vvy",
+    "createdAt": "2026-09-11T10:36:43.136",
+    "mentor": "Mark Wolfersberger",
+    "mentorRole": "Professor",
+    "disciplines": [
+      "tesol"
+    ],
+    "discipline": "tesol",
+    "title": "Applying for a job",
+    "venueType": "other",
+    "venue": "Applying for a job",
+    "date": "",
+    "term": "",
+    "location": "BYU",
+    "students": [],
+    "mentees": [],
+    "menteeLevel": "ma",
+    "menteeCount": "1",
+    "accomplishments": "After BYU-Idaho posted an open faculty position for TESOL, I forwarded the position description to a number of students in the TESOL MA program and encouraged them to apply. One student expressed an interest in applying for the job, and I offered to help by reviewing her cover letter and teaching philosophy.  After reading the first draft of both documents, I shared some ideas for customizing them to the specific job description by using the job requirements to frame the organization of the cover letter and using the terms used in the job description as a means to more clearly express the match between her skills and the job requirements. The student also asked me to read her teaching philosophy, which focused exclusively on teaching second language learners. Because the teaching enviornment involved teaching matriculated university students rather than L2 learners, I shared some ideas for refocusing the teaching philosophy to match the BYUI teaching. In the end, the student better understood the importance and process of crafting job application documents customized for a specific position.",
+    "notes": "",
+    "impactFaculty": "This experience further confirmed to me that writing documents for a job application is a highly complex process that students are largely unfamiliar with. Students need both information about the process of crafting a customized application and encouragement to engage in, what they view as, self-promotion.",
+    "impactStudent": "Through the process of customizing her application, I believe that this student realized that she is better qualified for the job than she had perhaps initially thought, which I hope leads to greater self-confidence when she applies for other positions.",
+    "impact": "Faculty: This experience further confirmed to me that writing documents for a job application is a highly complex process that students are largely unfamiliar with. Students need both information about the process of crafting a customized application and encouragement to engage in, what they view as, self-promotion.\n\nStudent: Through the process of customizing her application, I believe that this student realized that she is better qualified for the job than she had perhaps initially thought, which I hope leads to greater self-confidence when she applies for other positions.",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-9s717p",
+    "createdAt": "2026-09-08T14:57:52.659",
+    "mentor": "Joey Stanley",
+    "mentorRole": "Professor",
+    "disciplines": [
+      "english-applied-linguistics"
+    ],
+    "discipline": "english-applied-linguistics",
+    "title": "Vowel Plots in R",
+    "venueType": "independent-research-project",
+    "venue": "Vowel Plots in R",
+    "date": "9/2/24",
+    "term": "Sep 2024",
+    "location": "",
+    "students": [
+      "Sydney Jo Petersen"
+    ],
+    "mentees": [
+      "Sydney Jo Petersen"
+    ],
+    "menteeLevel": "",
+    "menteeCount": "1",
+    "accomplishments": "Sydney was curious about producing vowel plots and doing that kind of quantitative sociophonetics analysis. So, we set up this readings course for her to learn how to do that. I curated the materials, largely from my own tutorials and other online sources for her, and she went through them on her own. In our meetings, we went over code and answered questions. She very quickly was able to create vowel plots from scratch. In fact, by the end, she was collecting data on her own speech (in formal and less formal situations) and identifying clear ways that she style-shifts.",
+    "notes": "",
+    "impactFaculty": "This was really good for me because I was able to curate existing online materials for quantitative sociophonetic work. It showed areas that have ample coverage and what areas were lacking. I wrote new tutorials or updated existing as part of this project. If I ever get a chance to teach sociophonetics more formally or if I get another student interested in learning to do so one-on-one, I now have a decent outline of what I'd do.",
+    "impactStudent": "Sydney thoroughly enjoyed this reading. I was thrilled to see her learning a new skill (she had zero prior coding experience) but also seeing how that new skill could help her answer research questions she didn't even know she could ask. She later went off to law school, so I don't think she's making vowel plots, but I think it was a good experience still.",
+    "impact": "Faculty: This was really good for me because I was able to curate existing online materials for quantitative sociophonetic work. It showed areas that have ample coverage and what areas were lacking. I wrote new tutorials or updated existing as part of this project. If I ever get a chance to teach sociophonetics more formally or if I get another student interested in learning to do so one-on-one, I now have a decent outline of what I'd do.\n\nStudent: Sydney thoroughly enjoyed this reading. I was thrilled to see her learning a new skill (she had zero prior coding experience) but also seeing how that new skill could help her answer research questions she didn't even know she could ask. She later went off to law school, so I don't think she's making vowel plots, but I think it was a good experience still.",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-zkjeny",
+    "createdAt": "2026-09-08T14:50:44.905",
+    "mentor": "Joey Stanley",
+    "mentorRole": "Professor",
+    "disciplines": [],
+    "discipline": "",
+    "title": "Arabic sociophonetics",
+    "venueType": "independent-research-project",
+    "venue": "Arabic sociophonetics",
+    "date": "9/2/24",
+    "term": "Sep 2024",
+    "location": "",
+    "students": [
+      "Hannah Smith"
+    ],
+    "mentees": [
+      "Hannah Smith"
+    ],
+    "menteeLevel": "",
+    "menteeCount": "1",
+    "accomplishments": "Hannah was curious about the sociophonetics of a particular sound in Arabic. So, as part of her involvement in the Jordan study abroad program, she took this readings course from me, which involved reading a lot about Arabic sociolinguistics.",
+    "notes": "I learned a lot about Arabic sociolinguistic sovereignty the course of this project.",
+    "impactFaculty": "",
+    "impactStudent": "",
+    "impact": "",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-16snkrj",
+    "createdAt": "2026-09-08T14:48:10.967",
+    "mentor": "Joey Stanley",
+    "mentorRole": "",
+    "disciplines": [
+      "other"
+    ],
+    "discipline": "other",
+    "title": "",
+    "venueType": "",
+    "venue": "",
+    "date": "9/2/24",
+    "term": "Sep 2024",
+    "location": "",
+    "students": [
+      "Hallie Davidson"
+    ],
+    "mentees": [
+      "Hallie Davidson"
+    ],
+    "menteeLevel": "undergraduate",
+    "menteeCount": "1",
+    "accomplishments": "Hallie did a LING 590R with me for two semesters. Under my supervisions, she selected research question, designed an experiment, created the stimuli and materials, got IRB approval, collected the data, and analyzed the data. We are still writing up the results, but we are close to submission.",
+    "notes": "This was funded with a HUM Grant.",
+    "impactFaculty": "This helped me do a more hands-off approach to mentoring. This was a research question that she came up with and executed. It was",
+    "impactStudent": "Hallie got to experience doing research from start to finish. In particular the design aspect and the many decisions that go into it and how to handle unforeseen issues that arise.",
+    "impact": "Faculty: This helped me do a more hands-off approach to mentoring. This was a research question that she came up with and executed. It was\n\nStudent: Hallie got to experience doing research from start to finish. In particular the design aspect and the many decisions that go into it and how to handle unforeseen issues that arise.",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-1s8bero",
+    "createdAt": "2026-09-02T11:28:25.118",
+    "mentor": "Joey Stanley",
+    "mentorRole": "",
+    "disciplines": [],
+    "discipline": "",
+    "title": "Transcription, Information Extraction, and Synthesis of Large Collections of Oral Narratives",
+    "venueType": "conference-presentation",
+    "venue": "10th Digital Humanities Utah Symposium",
+    "date": "2/21/26",
+    "term": "Feb 2026",
+    "location": "",
+    "students": [
+      "Alex Lyman"
+    ],
+    "mentees": [
+      "Alex Lyman"
+    ],
+    "menteeLevel": "other",
+    "menteeCount": "1",
+    "accomplishments": "Alex has been instrumental in automatic transcription of 797 cassette tapes containing interviews with elderly residents of Heber, Utah in the 1990s. His CS background and experience in AI allowed him to tackle this monstrous task. Thanks to his work, we now have reliable transcriptions of each of these tapes, in addition to metadata about each interviewee, derived from the tapes.",
+    "notes": "",
+    "impactFaculty": "Without Alex, this project would not have happened. I don't have the resources or expertise to do what he did. Thanks to him, I have a career's worth of data to draw from.",
+    "impactStudent": "",
+    "impact": "Faculty: Without Alex, this project would not have happened. I don't have the resources or expertise to do what he did. Thanks to him, I have a career's worth of data to draw from.",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-1oc57t5",
+    "createdAt": "2026-09-02T11:24:30.529",
+    "mentor": "Joey Stanley",
+    "mentorRole": "",
+    "disciplines": [],
+    "discipline": "",
+    "title": "Comparing early 20th century Utah English and early 21st century Utah English",
+    "venueType": "conference-presentation",
+    "venue": "Studies in the History of the English Language (SHEL)",
+    "date": "5/2/26",
+    "term": "May 2026",
+    "location": "",
+    "students": [
+      "Hallie Davidson"
+    ],
+    "mentees": [
+      "Hallie Davidson"
+    ],
+    "menteeLevel": "",
+    "menteeCount": "1",
+    "accomplishments": "Hallie helped analyze consonantal variation in a collection of audio of Utah English from various sources. She did the bulk of the listening and classification of linguistic variants. This presentation showed how Utah English has changed over the past 100 years.",
+    "notes": "",
+    "impactFaculty": "",
+    "impactStudent": "",
+    "impact": "",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-1ygcgln",
+    "createdAt": "2026-09-02T11:22:05.235",
+    "mentor": "Joey Stanley",
+    "mentorRole": "",
+    "disciplines": [
+      "other"
+    ],
+    "discipline": "other",
+    "title": "Language variation in early 20th century rural Utah",
+    "venueType": "",
+    "venue": "Corpora and Complexity in English Language Research: Essays in Honor of William A. Kretzschmar Jr.",
+    "date": "9/1/26",
+    "term": "Sep 2026",
+    "location": "",
+    "students": [
+      "Hallie Davidson"
+    ],
+    "mentees": [
+      "Hallie Davidson"
+    ],
+    "menteeLevel": "",
+    "menteeCount": "1",
+    "accomplishments": "Hallie has helped process and analyze audio from 797 cassette tapes containing legacy audio from elderly people in Utah. This chapter the first publication from this project.",
+    "notes": "Funded through a John Topham and Susan Redd Butler BYU Faculty Research Award",
+    "impactFaculty": "",
+    "impactStudent": "",
+    "impact": "",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-19naio9",
+    "createdAt": "2026-09-02T11:19:34.917",
+    "mentor": "Joey Stanley",
+    "mentorRole": "",
+    "disciplines": [
+      "other"
+    ],
+    "discipline": "other",
+    "title": "Variation in Early 20th Century Rural Utah English",
+    "venueType": "coauthored-research",
+    "venue": "American Dialect Society Annual Meeting",
+    "date": "1/11/25",
+    "term": "Jan 2025",
+    "location": "",
+    "students": [
+      "Hallie Davidson"
+    ],
+    "mentees": [
+      "Hallie Davidson"
+    ],
+    "menteeLevel": "undergraduate",
+    "menteeCount": "1",
+    "accomplishments": "Hallie has helped transcribe and process the audio from 797 cassette tapes which contain interviews with elderly people in Heber, Utah, conducted by eighth graders. This presentation was based on the preliminary results of this project.",
+    "notes": "Funding was provided by a John Topham and Susan Redd Butler BYU Faculty Research Award",
+    "impactFaculty": "",
+    "impactStudent": "",
+    "impact": "",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "https://brightspotcdn.byu.edu/1a/7a/3f9861a6424d873238d317c9f7c5/ads2025.pdf",
+    "images": [
+      "https://brightspotcdn.byu.edu/1a/7a/3f9861a6424d873238d317c9f7c5/ads2025.pdf"
+    ],
+    "imageName": "ads2025.pdf"
+  },
+  {
+    "id": "fac-1q5uafo",
+    "createdAt": "2026-08-21T12:36:13.796",
+    "mentor": "Don Chapman",
+    "mentorRole": "Teacher / fellow-learner",
+    "disciplines": [
+      "english-applied-linguistics"
+    ],
+    "discipline": "english-applied-linguistics",
+    "title": "Germanic Philology",
+    "venueType": "other",
+    "venue": "Directed Readings Course",
+    "date": "1/5/26",
+    "term": "Jan 2026",
+    "location": "BYU",
+    "students": [
+      "Joseph Boysen",
+      "Hallie Davidson"
+    ],
+    "mentees": [
+      "Joseph Boysen",
+      "Hallie Davidson"
+    ],
+    "menteeLevel": "undergraduate",
+    "menteeCount": "2",
+    "accomplishments": "We read R. D. Fulk's book on Germanic Philology and tried to learn the phonological and morphological changes from Proto-Indo-European to the older stages of the Germanic languages. We met 3 times a week and helped each other understand the text.",
+    "notes": "This was teaching without load credit.",
+    "impactFaculty": "One of the best teaching/learning experiences in my life. I loved meeting with these 2 students and learning from them. I wish I could remember as well as they do. At any rate, I have much more confidence reading and learning about Germanic and IE philology. I also ended up hiring Joseph as a research assistant to help with the history of English verbs.",
+    "impactStudent": "It gave both students a better foundation for pursuing their interests. Hallie took Greek and was excited to learn about the Greek philology. Joseph has continued learning about Germanic philology.",
+    "impact": "Faculty: One of the best teaching/learning experiences in my life. I loved meeting with these 2 students and learning from them. I wish I could remember as well as they do. At any rate, I have much more confidence reading and learning about Germanic and IE philology. I also ended up hiring Joseph as a research assistant to help with the history of English verbs.\n\nStudent: It gave both students a better foundation for pursuing their interests. Hallie took Greek and was excited to learn about the Greek philology. Joseph has continued learning about Germanic philology.",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-95ju22",
+    "createdAt": "2026-08-21T12:33:04.010",
+    "mentor": "Joey Stanley",
+    "mentorRole": "Thesis Chair",
+    "disciplines": [
+      "other"
+    ],
+    "discipline": "other",
+    "title": "A Crisis of (Linguistic) Confidence: The Relationship between Language Varieties, Students, and Teachers",
+    "venueType": "other",
+    "venue": "Honor's Thesis",
+    "date": "4/15/26",
+    "term": "Apr 2026",
+    "location": "BYU",
+    "students": [
+      "Abigail Karlinsay"
+    ],
+    "mentees": [
+      "Abigail Karlinsay"
+    ],
+    "menteeLevel": "undergraduate",
+    "menteeCount": "1",
+    "accomplishments": "Abigail had taken two courses from me when she reached out asking if I needed a TA or RA. I did, so I hired her for both. She also asked if I could chair her honor's thesis. I encouraged her to apply for a HumGrant, which she got, to help pay for her travel to Baltimore for data collection. She did an excellent job with data collection and qualitative data analysis, some of which were skills she learned and honed as part of being my TA and RA. During this time she applied to Ling grad programs and she was accepted to several good schools including Cambridge. She is now at the University of Rochester, primarily because that's what worked best for her husband's grad program.",
+    "notes": "Her honor's thesis was funded through a HumGrant. Her RAship was funded through collect funds. Her TAship was funded through the department.",
+    "impactFaculty": "I'm not well-trained in qualitative data analysis, but working with Abigail made be consider it more and learn about it in order to mentor her a little but with it. She was also an excellent TA—she was very friendly and available—and set the bar for what I expect of future RAs.",
+    "impactStudent": "Her this was all about negative perceptions of African American English, some of which was covered in the African American English course she took. She got better at qualitative data analysis.",
+    "impact": "Faculty: I'm not well-trained in qualitative data analysis, but working with Abigail made be consider it more and learn about it in order to mentor her a little but with it. She was also an excellent TA—she was very friendly and available—and set the bar for what I expect of future RAs.\n\nStudent: Her this was all about negative perceptions of African American English, some of which was covered in the African American English course she took. She got better at qualitative data analysis.",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-1g6c17k",
+    "createdAt": "2026-08-21T12:31:50.083",
+    "mentor": "Earl Brown",
+    "mentorRole": "Mentor / Professor",
+    "disciplines": [
+      "linguistic-computing-computational-linguistics"
+    ],
+    "discipline": "linguistic-computing-computational-linguistics",
+    "title": "Linguistic Variation in Identity-first vs Person-first Language among Autism Community Stakeholders in a Reddit Corpus",
+    "venueType": "conference-presentation",
+    "venue": "Corpus Linguistics 2025",
+    "date": "7/1/25",
+    "term": "Jul 2025",
+    "location": "Birmingham, UK",
+    "students": [
+      "Alyssa Crezee Lowry"
+    ],
+    "mentees": [
+      "Alyssa Crezee Lowry"
+    ],
+    "menteeLevel": "ma",
+    "menteeCount": "1",
+    "accomplishments": "This student and I presented a paper that she first-authored, which was based on a final project for a corpus linguistics class that she took with me.",
+    "notes": "She received a scholarship from the conference for student travel, and some funding from the department to travel.",
+    "impactFaculty": "I love helping students feel accomplished by bring to fruition a large research project.",
+    "impactStudent": "She was later accepted into the top corpus linguistics PhD program (at Northern Arizona University).",
+    "impact": "Faculty: I love helping students feel accomplished by bring to fruition a large research project.\n\nStudent: She was later accepted into the top corpus linguistics PhD program (at Northern Arizona University).",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "https://brightspotcdn.byu.edu/f2/b1/72c7b3164a74979b42bb0695e7cb/img-1837.jpg",
+    "images": [
+      "https://brightspotcdn.byu.edu/f2/b1/72c7b3164a74979b42bb0695e7cb/img-1837.jpg"
+    ],
+    "imageName": "img-1837.jpg"
+  },
+  {
+    "id": "fac-1e93zrh",
+    "createdAt": "2026-08-21T12:31:44.629",
+    "mentor": "Matt Baker",
+    "mentorRole": "Professor",
+    "disciplines": [
+      "editing-publishing"
+    ],
+    "discipline": "editing-publishing",
+    "title": "REAP Presentation Development",
+    "venueType": "conference-presentation",
+    "venue": "REAP Conference",
+    "date": "8/6/26",
+    "term": "Aug 2026",
+    "location": "BYU",
+    "students": [
+      "Ashlyn Tilly",
+      "Allie Stevens"
+    ],
+    "mentees": [
+      "Ashlyn Tilly",
+      "Allie Stevens"
+    ],
+    "menteeLevel": "undergraduate",
+    "menteeCount": "2",
+    "accomplishments": "I enjoyed meeting with each student individually to propose and then create a conference presentation based on their individual capstone projects from our ELing 498 courses. The students and I were able to successfully present their presentations at the 2026 REAP Conference.",
+    "notes": "",
+    "impactFaculty": "One presentation came from an article we already had published; the other is a presentation we're now developing into an article. I'm more motivated to mentor now because I loved the greater collegiality I developed and am developing with the students.",
+    "impactStudent": "I think both students improved in their confidence, professionalism, and love for research.",
+    "impact": "Faculty: One presentation came from an article we already had published; the other is a presentation we're now developing into an article. I'm more motivated to mentor now because I loved the greater collegiality I developed and am developing with the students.\n\nStudent: I think both students improved in their confidence, professionalism, and love for research.",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-1yr3im8",
+    "createdAt": "2026-08-21T12:31:18.447",
+    "mentor": "Grant Eckstein, Mark Tanner, Vashti Li",
+    "mentorRole": "",
+    "disciplines": [
+      "tesol"
+    ],
+    "discipline": "tesol",
+    "title": "Identity Research Group",
+    "venueType": "research-lab-assistantship",
+    "venue": "Identity Research Group",
+    "date": "",
+    "term": "",
+    "location": "BYU",
+    "students": [
+      "Rachel Bowden",
+      "Addison Fisher",
+      "Emma Todd",
+      "Lara Zanotti",
+      "Emmalee Couch",
+      "Jo Ya Hsu",
+      "Lauren Smith"
+    ],
+    "mentees": [
+      "Rachel Bowden",
+      "Addison Fisher",
+      "Emma Todd",
+      "Lara Zanotti",
+      "Emmalee Couch",
+      "Jo Ya Hsu",
+      "Lauren Smith"
+    ],
+    "menteeLevel": "mixed-ug-grad",
+    "menteeCount": "8",
+    "accomplishments": "Students met with faculty, learned about research group work, collected data, learned new analysis tools, wrote up results, submitted the article, published, etc. The full research/publishing process. Everything.",
+    "notes": "",
+    "impactFaculty": "",
+    "impactStudent": "",
+    "impact": "",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-3hpepd",
+    "createdAt": "2026-08-21T12:31:02.625",
+    "mentor": "Jeff Green",
+    "mentorRole": "Assistant professor",
+    "disciplines": [
+      "other"
+    ],
+    "discipline": "other",
+    "title": "Language and Brain Lab",
+    "venueType": "research-lab-assistantship",
+    "venue": "HSP 2025, student co-authored publication in prep",
+    "date": "",
+    "term": "",
+    "location": "",
+    "students": [
+      "Alyssa Lowry",
+      "Becca Olsen",
+      "Jinyue Li",
+      "Nate Pierce",
+      "Meg Irvine",
+      "Dani Woodstock",
+      "Jordan Citte",
+      "Drew Jones",
+      "Yung-Wei Wang",
+      "Zoe Wood",
+      "Isabelle Walch",
+      "others previously"
+    ],
+    "mentees": [
+      "Alyssa Lowry",
+      "Becca Olsen",
+      "Jinyue Li",
+      "Nate Pierce",
+      "Meg Irvine",
+      "Dani Woodstock",
+      "Jordan Citte",
+      "Drew Jones",
+      "Yung-Wei Wang",
+      "Zoe Wood",
+      "Isabelle Walch",
+      "others previously"
+    ],
+    "menteeLevel": "mixed-ug-grad",
+    "menteeCount": "10–15",
+    "accomplishments": "Data collection on several projects. Two student co-authored conference presentations so far. One student co-authored paper in preparation. Students have learned how to collect EEG and eyetracking data, developed responsible and ethical conduct of research, learned about psycholinguistic research, etc.",
+    "notes": "Funded by HMEG.",
+    "impactFaculty": "Having students looking for things to do in the lab kept me motivated to keep things moving on different projects and to come up with meaningful ways to get students involved.",
+    "impactStudent": "Students have learned how to collect EEG and eyetracking data, developed responsible and ethical conduct of research, learned about psycholinguistic research, etc.",
+    "impact": "Faculty: Having students looking for things to do in the lab kept me motivated to keep things moving on different projects and to come up with meaningful ways to get students involved.\n\nStudent: Students have learned how to collect EEG and eyetracking data, developed responsible and ethical conduct of research, learned about psycholinguistic research, etc.",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  },
+  {
+    "id": "fac-16r68zs",
+    "createdAt": "2026-08-21T12:27:51.336",
+    "mentor": "Jacob Rawlins",
+    "mentorRole": "Professor",
+    "disciplines": [
+      "editing-publishing"
+    ],
+    "discipline": "editing-publishing",
+    "title": "Preparing job applications",
+    "venueType": "other",
+    "venue": "Preparing job applications",
+    "date": "6/26/26",
+    "term": "Jun 2026",
+    "location": "BYU",
+    "students": [
+      "Amanda Lee"
+    ],
+    "mentees": [
+      "Amanda Lee"
+    ],
+    "menteeLevel": "undergraduate",
+    "menteeCount": "1",
+    "accomplishments": "Amanda is a recent graduate from our program. She came to me to help her polish her application materials as she applied for new jobs after her post-graduation internship. I reviewed her documents and talked with her about possible jobs.",
+    "notes": "",
+    "impactFaculty": "",
+    "impactStudent": "I hope this experience helps Amanda find a full-time job in editing and publishing.",
+    "impact": "Student: I hope this experience helps Amanda find a full-time job in editing and publishing.",
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "",
+    "images": [],
+    "imageName": ""
+  }
+]

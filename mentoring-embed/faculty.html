@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-archive="faculty">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty Mentoring | BYU Linguistics</title>
+<base target="_top">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/archive.css">
+</head>
+<body>
+<div class="ling-archive">
+<main class="main">
+
+  <header class="purpose">
+    <h1>Faculty Mentoring</h1>
+    <p>Mentoring is some of the most important work our faculty do, and some of the least visible. Here faculty describe, in their own words, what they did alongside students, what kind of mentoring it was, and what mentoring means to them.</p>
+  </header>
+
+  <div class="submit-cta">
+    <span>Have a mentoring experience to share?</span>
+    <div class="submit-cta-actions">
+      <a class="btn btn-light" href="#" data-link="currentForm">Current students &amp; faculty</a>
+      <a class="btn btn-light" href="#" data-link="formerForm">Alumni &amp; former faculty</a>
+      <a class="btn btn-ghost" href="#" data-link="mentoringHome">&larr; All Mentoring</a>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="section hidden" id="section-meaning">
+    <h2>What mentoring means to us</h2>
+    <p class="section-note">Faculty answer the question in a sentence or two. Select a card to read the full entry.</p>
+    <div class="quote-grid " id="quotes-meaning"></div>
+  </section>
+
+  <section class="section hidden" id="section-bars">
+    <h2>Kinds of mentoring</h2>
+    <p class="section-note">What each example illustrates, as chosen by the mentor. Select a bar to see those entries.</p>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="section hidden" id="section-cloud">
+    <h2>Themes</h2>
+    <p class="section-note">The words that come up most often across these entries.</p>
+    <div class="panel"><div class="word-cloud" id="word-cloud"></div></div>
+  </section>
+
+  <section class="section hidden" id="section-gallery">
+    <h2>Gallery</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="section" id="section-entries">
+    <h2>Mentoring activities</h2>
+    <p class="section-note">Select an entry to read it in full.</p>
+    <div class="entries-controls" id="entries-controls"></div>
+    <div class="entries-count" id="entries-count" aria-live="polite"></div>
+    <div class="entries-list" id="entries-list"></div>
+  </section>
+
+</main>
+</div>
+
+<script src="config.js"></script>
+<script src="assets/archive.js"></script>
+<script>
+  // iframe-resizer (child side): measure the true bottom of the content.
+  window.iFrameResizer = { heightCalculationMethod: 'lowestElement' };
+</script>
+<script src="assets/iframeResizer.contentWindow.min.js"></script>
+</body>
+</html>

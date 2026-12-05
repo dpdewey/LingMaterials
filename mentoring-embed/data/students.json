@@ -1,0 +1,43 @@
+[
+  {
+    "id": "stu-1gyk58v",
+    "type": "student",
+    "createdAt": "2026-08-01T17:31:46.010",
+    "studentName": "Anonymous student",
+    "anonymous": true,
+    "showAnonymous": true,
+    "program": "tesol-ma",
+    "gradYear": "2027",
+    "mentorName": "Grant Eckstein",
+    "title": "TESOL 2025",
+    "venueType": "TESOL 2025",
+    "venueDesc": "TESOL 2025",
+    "venue": "TESOL 2025",
+    "location": "Salt Lake City",
+    "date": "Winter 2025",
+    "term": "Winter 2025",
+    "transformative": "Grant took us to TESOL 2025 in SLC and got us actively involved in the conference. We were supporting the organizing team, manning booths, helping people during the conference, and much more. This gave me a chance to meet a ton of people from around the world. Many times people would stop to talk about BYU and our professors--Dr. Eckstein, Dr. McMurry, Dr. Cox, Dr. Dewey, and even our new professor, Vashti Lee. It was fun to hear how involved our professors are in their fields and how respected they are.",
+    "aimsResponses": [
+      {
+        "aim": "character",
+        "label": "Character Building",
+        "response": "I learned much about how my professors engage with others, and that was a demonstration of their character. It also modeled how I'd like to be engaged with my discipline and how important it is to live in a way that your colleagues respect you. Oh, and one more thing--the talk by Carl Hernandez from BYU was a great example of character! I loved his talk and felt privileged to hear it.",
+        "private": false
+      },
+      {
+        "aim": "service",
+        "label": "Lifelong Learning and Service",
+        "response": "Serving at the booths and throughout the conference venue showed me how helping out can connect you with others. It also felt good to give and to support other people during their visits to SLC. I never thought that giving time to the conference in this way could be so rewarding!",
+        "private": false
+      }
+    ],
+    "privacyFlags": {},
+    "allPrivate": false,
+    "image": "https://brightspotcdn.byu.edu/99/cf/dc46ac0b414bbcb9491d2981353b/tesol2026-im-attending.png",
+    "imageName": "carlhernandez.jpeg",
+    "images": [
+      "https://brightspotcdn.byu.edu/99/cf/dc46ac0b414bbcb9491d2981353b/tesol2026-im-attending.png",
+      "https://brightspotcdn.byu.edu/81/80/aa93284d4572bb35c4b5b3a7f589/carlhernandez.jpeg"
+    ]
+  }
+]

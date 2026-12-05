@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-archive="hub">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentoring in Linguistics | BYU Linguistics</title>
+<base target="_top">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+html, body { margin: 0; background: transparent; }
+*, *::before, *::after { box-sizing: border-box; }
+.hub { font-family: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 17px; line-height: 1.6; color: #141414; padding: 4px 0 24px; }
+.hub a { text-decoration: none; }
+.hub h1 { font-size: 2.1em; font-weight: 650; color: #002E5D; letter-spacing: -0.01em; margin: 0 0 10px; line-height: 1.2; }
+.hub-purpose { max-width: 780px; font-size: 1.08em; margin: 0 0 12px; }
+.hub-purpose + .hub-purpose { color: #444; font-size: 1em; margin-bottom: 30px; }
+.portal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.portal-card { border: 1px solid #E5E5E5; border-radius: 8px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.portal-card-header { background: #002E5D; color: #fff; padding: 22px 26px; }
+.portal-card-header h2 { color: #fff; font-size: 1.4em; font-weight: 600; margin: 0 0 4px; line-height: 1.25; }
+.portal-card-header p { color: rgba(255,255,255,.85); margin: 0; font-size: .92em; }
+.portal-card-body { padding: 22px 26px 26px; display: flex; flex-direction: column; flex: 1; }
+.portal-card-body p { color: #333; margin: 0 0 16px; }
+.portal-count { font-size: .9em; font-weight: 600; color: #002E5D; margin: 0 0 16px; min-height: 1.4em; }
+.portal-voice { margin: 0 0 20px; padding: 2px 0 2px 14px; border-left: 3px solid #C5B783; flex: 1; }
+.portal-voice p { font-style: italic; margin: 0 0 6px; color: #1c1c1c; }
+.portal-voice footer { font-size: .85em; color: #555; }
+.portal-voice:empty { display: none; }
+.portal-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.btn { display: inline-block; font: inherit; font-size: .92em; font-weight: 600; padding: 10px 18px;
+  border-radius: 6px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+.btn-primary { background: #002E5D; color: #fff; }
+.btn-primary:hover { background: #0047BA; }
+.btn-secondary { background: #fff; color: #002E5D; border-color: #002E5D; }
+.btn-secondary:hover { background: #F0F3F7; }
+.share { margin-top: 28px; padding: 20px 26px; background: #F4F6F9; border-radius: 8px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.share p { margin: 0; max-width: 520px; }
+.share strong { color: #002E5D; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 760px) { .portal-grid { grid-template-columns: 1fr; } .hub h1 { font-size: 1.7em; } }
+</style>
+</head>
+<body>
+<div class="hub">
+  <h1>Mentoring in Linguistics</h1>
+  <p class="hub-purpose">This archive celebrates the mentoring happening in BYU Linguistics. In their own words,
+  faculty show what mentoring looks like here, and students and alumni share what it means to be mentored well.</p>
+  <p class="hub-purpose">Read together, the two sides tell one story: a faculty member may describe a research project,
+  while the student remembers being taken seriously.</p>
+
+  <div class="portal-grid">
+    <article class="portal-card">
+      <div class="portal-card-header">
+        <h2>Faculty Mentoring</h2>
+        <p>What mentors do, and what mentoring means to them</p>
+      </div>
+      <div class="portal-card-body">
+        <p>Research alongside students, first conference talks, teaching abroad, thesis advising, and everyday
+        encouragement, described by the faculty who did the mentoring.</p>
+        <div class="portal-count" id="count-faculty"></div>
+        <blockquote class="portal-voice" id="voice-faculty"></blockquote>
+        <div class="portal-card-actions">
+          <a href="#" data-link="facultyArchive" class="btn btn-primary">Read faculty entries</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="portal-card">
+      <div class="portal-card-header">
+        <h2>Being Mentored</h2>
+        <p>Students and alumni on what it felt like, and how they grew</p>
+      </div>
+      <div class="portal-card-body">
+        <p>Stories of being mentored well: the moments that stood out, thank-you notes to mentors, and the growth
+        that followed, including across the Aims of a BYU Education.</p>
+        <div class="portal-count" id="count-students"></div>
+        <blockquote class="portal-voice" id="voice-students"></blockquote>
+        <div class="portal-card-actions">
+          <a href="#" data-link="studentArchive" class="btn btn-primary">Read student stories</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- To add another mentoring page later, copy one <article class="portal-card"> ... </article> block above
+         and change its heading, text, and button link. -->
+  </div>
+
+  <div class="share" id="share">
+    <p><strong>Share your own experience.</strong> It takes about ten minutes, and you choose whether it is published.</p>
+    <div class="share-actions">
+      <a href="#" data-link="currentForm" class="btn btn-secondary">Current students &amp; faculty</a>
+      <a href="#" data-link="formerForm" class="btn btn-secondary">Alumni &amp; former faculty</a>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var C = window.LING_CONFIG || {};
+  function ok(u) { return typeof u === 'string' && /^https?:\/\//i.test(u); }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+  document.querySelectorAll('[data-link]').forEach(function (a) {
+    var u = C[a.getAttribute('data-link')];
+    if (ok(u)) a.href = u; else a.style.display = 'none';
+  });
+  var share = document.getElementById('share');
+  if (!share.querySelector('a:not([style*="none"])')) share.style.display = 'none';
+
+  // Each card shows how many entries it holds and, once people have answered
+  // the "what it means" questions, the most recent answer in their own words.
+  function fill(kind, noun, pick, who) {
+    fetch('data/' + kind + '.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        list = (list || []).filter(function (e) { return e && !e.allPrivate; });
+        if (list.length) document.getElementById('count-' + kind).textContent =
+          list.length + ' ' + noun[list.length === 1 ? 0 : 1];
+        var withQuote = list.filter(pick).sort(function (a, b) {
+          return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+        if (withQuote.length) {
+          var e = withQuote[0];
+          document.getElementById('voice-' + kind).innerHTML =
+            '<p>\u201C' + esc(String(pick(e)).trim()) + '\u201D</p><footer>' + esc(who(e)) + '</footer>';
+        }
+      }).catch(function () {});
+  }
+  fill('faculty', ['mentoring activity', 'mentoring activities'],
+       function (e) { return e.mentoringMeaning; }, function (e) { return e.mentor || ''; });
+  fill('students', ['story', 'stories'],
+       function (e) { return e.meaning || e.gratitude; }, function (e) { return e.studentName || ''; });
+})();
+</script>
+<script>
+  window.iFrameResizer = { heightCalculationMethod: 'lowestElement' };
+</script>
+<script src="assets/iframeResizer.contentWindow.min.js"></script>
+</body>
+</html>
