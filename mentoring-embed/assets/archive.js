@@ -211,7 +211,9 @@
   }
   function images(e) {
     var out = Array.isArray(e.images) ? e.images : (e.image ? String(e.image).split(/[\n;,]+/) : []);
-    return out.map(function (s) { return String(s).trim(); }).filter(isUrl);
+    return out.map(function (s) { return String(s).trim(); })
+      .filter(function (s) { return isUrl(s) || /^images\/[^\s"'<>]+$/.test(s); })
+      .filter(function (s) { return !/\.(pdf|docx?|pptx?|xlsx?|zip)(\?|$)/i.test(s); });   // documents aren't photos
   }
   function isFormer(e) { return e.status === 'former'; }
 

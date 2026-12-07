@@ -4,34 +4,49 @@ rebuild.py - add new submissions to the mentoring archives.
 Python 3, standard library only. Nothing to install.
 
 Run it FROM INSIDE the mentoring-embed folder (the one containing
-faculty.html and data/). Keep exports OUT of this folder: they include
-private entries and must never be uploaded to GitHub.
+faculty.html and data/). Keep exports and downloaded photos OUTSIDE this
+folder: they include private entries and must never go on GitHub.
 
-MICROSOFT FORMS (the two new forms). Give it one or both Excel exports:
+THE TWO MICROSOFT FORMS. Give it one or both exports, .xlsx or .csv,
+in any order; it tells them apart by their columns:
 
-    python3 rebuild.py ~/Downloads/Current.xlsx ~/Downloads/Former.xlsx
+    python3 rebuild.py ~/Mentoring-intake/Current.xlsx ~/Mentoring-intake/Former.xlsx \
+                       --photos ~/Mentoring-intake/photos
 
   Before running, open each export in Excel and add a column named
   Publish. Type yes on every row you have reviewed and approve.
-  Optional second column, Photo links: paste public image addresses
-  (for example Brightspot media-library links), one per line.
 
   An entry is published only when BOTH are true:
     - the submitter answered Yes to "Publication permission"
     - its Publish cell says yes
-  Each row is sent to the faculty or student archive, and labelled
+  Its photos are published only if, in addition, "Photo permission"
+  is checked. Each row goes to the faculty or student archive, labelled
   Current or Former, from its answer to the first question ("I am a...").
+
+PHOTOS (--photos FOLDER). Put every photo you have downloaded in one
+folder (subfolders are fine):
+  - Current form: the form's upload folder from OneDrive
+    (My files > Apps > Microsoft Forms > <form name>). Matched to entries
+    by the file names recorded in the export.
+  - Former form: photos from the Box file request or email. Matched by
+    the submitter: put them in a subfolder named with the person's full
+    name or email (as entered in "Your full name" / "Your email"), or
+    start each file name with the person's name.
+  Approved photos are copied, resized on a Mac, into images/ in this
+  folder. Upload images/ to GitHub along with data/.
+  You can also paste public image addresses into a "Photo links" column.
 
 BRIGHTSPOT FORMS (the old ones) still work:
 
     python3 rebuild.py --faculty old-faculty.csv --students old-students.csv
 
 Either way the script MERGES: entries already in data/*.json are kept
-exactly as they are and only new ones are added. Running it twice adds
-nothing. Then upload the changed file(s) in data/ to GitHub.
+exactly as they are and only new ones are added (a photo that arrives
+later is attached to its existing entry). Running it twice adds nothing.
 """
 
-import argparse, csv, json, re, sys, unicodedata, zipfile
+import argparse, csv, json, re, shutil, subprocess, sys, unicodedata, zipfile
+from urllib.parse import unquote
 import xml.etree.ElementTree as ET
 from datetime import timedelta
 from datetime import datetime
@@ -336,8 +351,15 @@ def merge(existing, new, name_key, report):
     # parenthetical on existing entries too; nothing else is touched.
     for e in existing:
         e["createdAt"] = clean_stamp(e.get("createdAt", ""))
-    seen = {fingerprint(e, name_key) for e in existing}
-    added = [e for e in new if fingerprint(e, name_key) not in seen]
+    by_fp = {fingerprint(e, name_key): e for e in existing}
+    added, report["photos_attached"] = [], 0
+    for e in new:
+        old = by_fp.get(fingerprint(e, name_key))
+        if old is None:
+            added.append(e)
+        elif e.get("_photo_files") and not (old.get("images") or old.get("image")):
+            old["_photo_files"] = e["_photo_files"]     # photo arrived after the entry was published
+            report["photos_attached"] += 1
     report["added"] = len(added)
     report["already"] = len(new) - len(added)
     return existing + added
@@ -461,7 +483,14 @@ FORMS_ALIASES = {
     "publish":         ["Publish"],
     "photoLinks":      ["Photo links", "Photo link"],
     "photos":          ["Photos"],
+    "hasPhoto":        ["Do you have a photo to share?", "Do you have a photo to share"],
+    "photoPermission": ["Photo permission"],
     "permission":      ["Publication permission"],
+    # department records only: used to match photos, never published
+    "submitterName":   ["Your full name"],
+    "submitterEmail":  ["Your email"],
+    "autoName":        ["Name"],          # recorded by the BYU sign-in (current form)
+    "autoEmail":       ["Email"],
     # faculty
     "mentorName":      ["Mentor name"],
     "mentorRole":      ["Role or title"],
@@ -498,7 +527,7 @@ FORMS_ALIASES = {
     "currentPosition": ["Current position"],
     "lookingBack":     ["Looking back"],
 }
-FORMS_IGNORED = {norm(x) for x in ("ID", "Email", "Name", "Last modified time", "Contact email")}
+FORMS_IGNORED = {norm(x) for x in ("ID", "Last modified time", "Contact email")}
 
 def choices(v):
     """Microsoft Forms joins multiple answers with semicolons."""
@@ -532,6 +561,12 @@ def read_forms_export(path):
         for i, k in enumerate(keys):
             if k and not rec.get(k):
                 rec[k] = str(r[i]).strip() if i < len(r) else ""
+        # Who submitted: the typed answers (former form) win; otherwise the
+        # BYU sign-in columns (current form). Open forms record "anonymous".
+        for k, auto in (("submitterName", "autoName"), ("submitterEmail", "autoEmail")):
+            v = rec.pop(auto, "")
+            if not rec.get(k) and v and v.strip().lower() != "anonymous":
+                rec[k] = v
         recs.append(rec)
     return recs, unknown, "publish" in keys
 
@@ -540,7 +575,7 @@ def forms_faculty(r, status, n):
     disciplines = choices(r.get("disciplines"))
     mentees = lines(r.get("mentees"))
     created = excel_date(r.get("completed") or r.get("started")) or datetime.now().isoformat()
-    images = [u for u in lines(r.get("photoLinks")) if re.match(r"^https?://", u, re.I)]
+    images = photo_links(r)
     f, s = r.get("impactFaculty", ""), r.get("impactStudent", "")
     return {
         "id": make_id("fac", [r.get("mentorName"), r.get("title"), created, str(n)]),
@@ -566,7 +601,7 @@ def forms_faculty(r, status, n):
 def forms_student(r, status, n):
     anonymous = yes(r.get("anonymous"))
     created = excel_date(r.get("completed") or r.get("started")) or datetime.now().isoformat()
-    images = [u for u in lines(r.get("photoLinks")) if re.match(r"^https?://", u, re.I)]
+    images = photo_links(r)
     where = r.get("where", "")
     return {
         "id": make_id("stu", [r.get("studentName"), r.get("studentTitle"), created, str(n)]),
@@ -587,20 +622,108 @@ def forms_student(r, status, n):
         "image": images[0] if images else "", "images": images, "imageName": "",
     }
 
-def run_forms(paths, publish_all):
+# ---------------------------------------------------------------
+# Photos
+# ---------------------------------------------------------------
+
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".heic", ".heif", ".tif", ".tiff"}
+WEB_EXT = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
+
+def photo_ok(r):
+    """Photos may be published only with the submitter's photo permission."""
+    v = str(r.get("photoPermission") or "").strip().lower()
+    return bool(v) and not v.startswith(("no", "false", "0"))
+
+def wants_photo(r):
+    return yes(r.get("hasPhoto")) or bool(str(r.get("photos") or "").strip())
+
+def photo_links(r):
+    if not photo_ok(r):
+        return []
+    return [u for u in lines(r.get("photoLinks")) if re.match(r"^https?://", u, re.I)]
+
+def uploaded_names(cell):
+    """File names a Forms export records for an upload question. Newer
+    exports store JSON ([{"name": ..., "link": ...}]); older ones store
+    links separated by semicolons."""
+    cell = str(cell or "").strip()
+    if not cell:
+        return []
+    try:
+        data = json.loads(cell)
+        if isinstance(data, dict):
+            data = [data]
+        names = [d.get("name") or unquote(str(d.get("link", "")).split("?")[0].rsplit("/", 1)[-1])
+                 for d in data if isinstance(d, dict)]
+        return [n for n in names if n]
+    except ValueError:
+        pass
+    return [unquote(u.split("?")[0].rstrip("/").rsplit("/", 1)[-1])
+            for u in re.findall(r"https?://[^\s;\"']+", cell)] or \
+           [x.strip() for x in cell.split(";") if x.strip()]
+
+def index_photos(folder):
+    folder = Path(folder).expanduser()
+    if not folder.is_dir():
+        sys.exit(f"ERROR: photos folder {folder} not found.")
+    return [p for p in folder.rglob("*")
+            if p.is_file() and p.suffix.lower() in IMAGE_EXT and not p.name.startswith(".")]
+
+def match_photos(r, files):
+    """Files belonging to one response: by uploaded file name (current
+    form), else by the submitter's full name or email (former form)."""
+    found = []
+    for name in uploaded_names(r.get("photos")):
+        stem = norm(Path(name).stem)
+        hits = [f for f in files if f.name.lower() == name.lower()]
+        if not hits and stem:
+            # OneDrive often renames uploads "photo_Responder Name.jpg"
+            hits = [f for f in files if norm(f.stem).startswith(stem)]
+        found += [h for h in hits[:1] if h not in found]
+    if found:
+        return found
+    keys = [k for k in (norm(r.get("submitterName")), norm(r.get("submitterEmail"))) if len(k) >= 5]
+    if not keys:
+        return []
+    for f in files:
+        folders = [norm(part) for part in f.parent.parts[-3:]]
+        if any(k in folders for k in keys) or any(norm(f.stem).startswith(k) for k in keys):
+            found.append(f)
+    return sorted(found)
+
+def copy_photo(src, dest_dir, base):
+    """Copy one photo into images/. On a Mac, sips makes it a web-friendly
+    JPEG no wider than 1600 px (and converts iPhone HEIC files)."""
+    dest_dir.mkdir(exist_ok=True)
+    if shutil.which("sips"):
+        dest = dest_dir / (base + ".jpg")
+        res = subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82",
+                              "-Z", "1600", str(src), "--out", str(dest)],
+                             capture_output=True, text=True)
+        if res.returncode == 0 and dest.exists():
+            return dest
+    if src.suffix.lower() not in WEB_EXT:
+        return None                     # e.g. HEIC without sips: browsers can't show it
+    dest = dest_dir / (base + src.suffix.lower().replace(".jpeg", ".jpg"))
+    shutil.copyfile(src, dest)
+    return dest
+
+def run_forms(paths, publish_all, photos_dir=None):
     here = Path.cwd()
     data = {k: here / "data" / f"{k}.json" for k in ("faculty", "students")}
     for p in data.values():
         if not p.exists():
             sys.exit(f"ERROR: {p} not found. Run this from inside the mentoring-embed "
                      "folder (the one containing faculty.html and the data/ folder).")
+    files = index_photos(photos_dir) if photos_dir else None
+    used, follow_up, no_photo_perm = set(), [], []
     new = {"faculty": [], "students": []}
     for path in paths:
         path = Path(path).expanduser()
         if not path.exists():
             sys.exit(f"ERROR: {path} not found.")
         recs, unknown, has_publish = read_forms_export(path)
-        c = dict(rows=len(recs), no_perm=0, not_approved=0, unrouted=0, ok=0, photos=0)
+        c = dict(rows=len(recs), no_perm=0, not_approved=0, unrouted=0, ok=0)
         if recs and not any(r.get("who") for r in recs):
             sys.exit(f'ERROR: {path.name} has no "I am a..." column, so rows can\'t be sorted into '
                      "faculty and students. Is this a Microsoft Forms export of one of the two forms?")
@@ -614,12 +737,23 @@ def run_forms(paths, publish_all):
                 c["not_approved"] += 1; continue
             status = "former" if ("former" in who or "alum" in who) else "current"
             if "faculty" in who:
-                new["faculty"].append(forms_faculty(r, status, n))
+                e = forms_faculty(r, status, n); new["faculty"].append(e)
             else:
-                new["students"].append(forms_student(r, status, n))
+                e = forms_student(r, status, n); new["students"].append(e)
             c["ok"] += 1
-            if r.get("photos") and not r.get("photoLinks"):
-                c["photos"] += 1
+            # photos: only with photo permission; matched against the photos folder
+            label = f"{r.get('submitterName') or e.get('mentor') or e.get('studentName')}" + \
+                    (f" <{r['submitterEmail']}>" if r.get("submitterEmail") else "") + \
+                    f"  ({path.name}: {e.get('title') or 'untitled'})"
+            if wants_photo(r) and not photo_ok(r):
+                no_photo_perm.append(label)
+            elif wants_photo(r) and not e["images"]:
+                hits = match_photos(r, files) if files is not None else []
+                if hits:
+                    e["_photo_files"] = [str(h) for h in hits]
+                    used.update(hits)
+                else:
+                    follow_up.append(label)
         print(f"\n  {path.name}")
         print(f"    responses ........................ {c['rows']}")
         print(f"    approved for publishing .......... {c['ok']}")
@@ -630,24 +764,58 @@ def run_forms(paths, publish_all):
         if not has_publish and not publish_all:
             print('    NOTE: no "Publish" column found, so nothing from this file was published.')
             print('          Add a column named Publish, type yes on approved rows, and run again.')
-        if c["photos"]:
-            print(f"    NOTE: {c['photos']} approved entr{'y has' if c['photos']==1 else 'ies have'} uploaded photos. Those links are private to BYU;")
-            print('          to show a photo, paste a public image address in a "Photo links" column.')
         if unknown:
             print(f"    columns not recognised (ignored) . {', '.join(unknown)}")
+
+    copied, unconverted = 0, []
     for kind, name_key in (("faculty", "mentor"), ("students", "studentName")):
         existing = json.loads(data[kind].read_text(encoding="utf-8"))
         report = {}
         merged = merge(existing, new[kind], name_key, report)
+        for e in merged:
+            srcs = e.pop("_photo_files", None)
+            if not srcs:
+                continue
+            out = []
+            for k, src in enumerate(srcs, 1):
+                dest = copy_photo(Path(src), here / "images", f"{e['id']}-{k}")
+                if dest:
+                    out.append("images/" + dest.name); copied += 1
+                else:
+                    unconverted.append(Path(src).name)
+            if out:
+                e["images"] = out; e["image"] = out[0]
         data[kind].write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"\n  {kind.upper()} ARCHIVE: {report['added']} added, {report['already']} already there, "
+        extra = f", photos added to {report['photos_attached']} earlier entr{'y' if report['photos_attached']==1 else 'ies'}" \
+                if report.get("photos_attached") else ""
+        print(f"\n  {kind.upper()} ARCHIVE: {report['added']} added, {report['already']} already there{extra}, "
               f"{len(merged)} total  ->  data/{kind}.json")
+
+    print()
+    if copied:
+        print(f"  PHOTOS: {copied} copied into images/ (upload images/ to GitHub too).")
+    if unconverted:
+        print("  PHOTOS NOT USED, format browsers can't show (run on a Mac, or save as JPEG and run again):")
+        for x in unconverted: print("    - " + x)
+    if follow_up:
+        print("  PHOTO EXPECTED BUT NOT FOUND" + ("" if files is not None else " (run with --photos FOLDER)") + ":")
+        for x in follow_up: print("    - " + x)
+    if no_photo_perm:
+        print('  PHOTOS SKIPPED, "Photo permission" not checked:')
+        for x in no_photo_perm: print("    - " + x)
+    if files is not None:
+        leftover = [f for f in files if f not in used]
+        if leftover:
+            print(f"  PHOTOS IN THE FOLDER NOT MATCHED TO AN APPROVED ENTRY ({len(leftover)}):")
+            for f in leftover[:25]: print("    - " + str(f.relative_to(Path(photos_dir).expanduser())))
+            if len(leftover) > 25: print(f"    ... and {len(leftover) - 25} more")
 
 def main():
     ap = argparse.ArgumentParser(description="Add new submissions to the mentoring archives.")
     ap.add_argument("exports", nargs="*", help="Microsoft Forms export(s): .xlsx, or .csv saved from Excel")
     ap.add_argument("--publish-all", action="store_true",
                     help="skip the Publish column: publish every entry whose submitter gave permission")
+    ap.add_argument("--photos", help="folder of downloaded photos (OneDrive form uploads, Box, email)")
     ap.add_argument("--faculty", help="old Brightspot faculty form CSV export")
     ap.add_argument("--students", help="old Brightspot student form CSV export")
     ap.add_argument("--replace", action="store_true",
@@ -657,12 +825,12 @@ def main():
         ap.print_help()
         sys.exit(1)
     if args.exports:
-        run_forms(args.exports, args.publish_all)
+        run_forms(args.exports, args.publish_all, args.photos)
     if args.faculty:
         run_one("faculty", Path(args.faculty).expanduser(), args.replace)
     if args.students:
         run_one("students", Path(args.students).expanduser(), args.replace)
-    print("\n  Done. Upload the changed file(s) in data/ to the same folder on GitHub.\n")
+    print("\n  Done. Upload the changed files in data/ (and images/, if photos were added) to GitHub.\n")
 
 if __name__ == "__main__":
     main()

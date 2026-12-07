@@ -6,17 +6,17 @@
    ============================================================ */
 window.LING_CONFIG = {
   // Brightspot page that embeds hub.html
-  mentoringHome:  "PASTE-URL-HERE",
+  mentoringHome:  "https://ling.byu.edu/linguistics-mentoring",
 
   // Brightspot page that embeds faculty.html
-  facultyArchive: "PASTE-URL-HERE",
+  facultyArchive: "https://ling.byu.edu/faculty-mentoring-reports",
 
   // Brightspot page that embeds students.html
-  studentArchive: "PASTE-URL-HERE",
+  studentArchive: "https://ling.byu.edu/student-reports-of-being-mentored",
 
   // Microsoft Form for CURRENT students and faculty (Collect responses -> copy link)
-  currentForm:    "PASTE-URL-HERE",
+  currentForm:    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=m278xvtRqEi3eZ7lZLQEE7DYca7_AIdPqS0_XNLxzn5UOEJNQkJZUko5OEpZSEJDRzM0Qk84Rks0Ny4u",
 
   // Microsoft Form for ALUMNI and FORMER faculty
-  formerForm:     "PASTE-URL-HERE"
+  formerForm:     "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=m278xvtRqEi3eZ7lZLQEE7DYca7_AIdPqS0_XNLxzn5UQVZEWUlTV09VRDA3T0FYNjVISldDTktDUC4u"
 };
